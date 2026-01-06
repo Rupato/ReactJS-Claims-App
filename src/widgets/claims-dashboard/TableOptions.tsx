@@ -1,17 +1,12 @@
 import React from 'react';
 import Dropdown from '@/shared/ui/Dropdown';
+import { TableOptionsProps } from './types';
 
-interface TableOptionsProps {
-  columnVisibility: Record<string, boolean>;
-  onColumnVisibilityChange: (column: string, visible: boolean) => void;
-  onResetColumns: () => void;
-}
-
-export const TableOptions: React.FC<TableOptionsProps> = ({
+export const TableOptions = ({
   columnVisibility,
   onColumnVisibilityChange,
   onResetColumns,
-}) => {
+}: TableOptionsProps) => {
   // Define column configurations to avoid repetitive mapping logic
   const columnConfigs = React.useMemo(
     () => [

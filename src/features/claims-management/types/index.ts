@@ -1,4 +1,6 @@
+import React from 'react';
 import { Claim } from '@/entities/claim/types';
+import { SortOption } from '@/shared/ui/types';
 
 // Claims Management Feature Types
 
@@ -80,4 +82,42 @@ export interface ClaimDetailsModalProps {
   claim: FormattedClaim | null;
   isOpen: boolean;
   onClose: () => void;
+}
+
+// Component Props Interfaces
+export interface DashboardFiltersSectionProps {
+  availableStatuses: string[];
+  selectedStatuses: string[];
+  setSelectedStatuses: (statuses: string[]) => void;
+  sortOption: SortOption;
+  setSortOption: (option: SortOption) => void;
+}
+
+export interface TableProps {
+  startIndex: number;
+  endIndex: number;
+  handleScroll: (event: React.UIEvent<HTMLDivElement>) => void;
+  handleKeyDown: (event: React.KeyboardEvent) => void;
+}
+
+export interface CardsProps {
+  cardStartIndex: number;
+  cardEndIndex: number;
+  handleCardsScroll: (event: React.UIEvent<HTMLDivElement>) => void;
+  handleCardKeyDown: (event: React.KeyboardEvent) => void;
+  cardsPerRow: number;
+  selectedCardIndex: number;
+}
+
+export interface DashboardViewSectionProps {
+  formattedClaims: FormattedClaim[];
+  hasActiveFilters: boolean;
+  tableProps: TableProps;
+  cardsProps: CardsProps;
+  onTableColumnSort: (sortOption: SortOption) => void;
+  onItemSelect: (claim: FormattedClaim) => void;
+  onLoadOlder: () => void;
+  onLoadMore: () => void;
+  containerRef: React.RefObject<HTMLDivElement | null>;
+  rowRefs: React.MutableRefObject<(HTMLTableRowElement | null)[]>;
 }

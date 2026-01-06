@@ -79,11 +79,11 @@ const getSortIcon = (columnKey: string, currentSort?: SortOption) => {
   );
 };
 
-export const TableHeader: React.FC<TableHeaderProps> = ({
+export const TableHeader = ({
   columnVisibility,
   onColumnSort,
   currentSort,
-}) => {
+}: TableHeaderProps) => {
   const handleSortClick = (header: TableHeaderItem) => {
     if (!header.sortable || !onColumnSort) return;
     const nextSort = getNextSortOption(header.key, currentSort);

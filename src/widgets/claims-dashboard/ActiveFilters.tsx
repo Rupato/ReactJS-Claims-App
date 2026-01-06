@@ -7,11 +7,11 @@ interface ActiveFiltersProps {
   onClearAll: () => void;
 }
 
-export const ActiveFilters: React.FC<ActiveFiltersProps> = ({
+export const ActiveFilters = ({
   selectedStatuses,
   onStatusRemove,
   onClearAll,
-}) => {
+}: ActiveFiltersProps) => {
   if (selectedStatuses.length === 0) return null;
 
   return (

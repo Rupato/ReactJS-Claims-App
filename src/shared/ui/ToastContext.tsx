@@ -11,7 +11,7 @@ export const useToast = () => {
   return context;
 };
 
-export const ToastProvider: React.FC<ToastProviderProps> = ({ children }) => {
+export const ToastProvider = ({ children }: ToastProviderProps) => {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
 
   const addToast = useCallback(

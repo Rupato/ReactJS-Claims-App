@@ -25,8 +25,16 @@ export default defineConfig({
   },
   html: {
     template: './index.html',
+    // Optimize script loading for better performance
+    scriptLoading: 'defer',
+    // Inject CSS asynchronously to prevent render blocking
+    inject: 'body',
   },
   server: {
     port: 3000,
+    headers: {
+      // Cache static assets for better performance (Lighthouse optimization)
+      'Cache-Control': 'public, max-age=31536000, immutable',
+    },
   },
 });

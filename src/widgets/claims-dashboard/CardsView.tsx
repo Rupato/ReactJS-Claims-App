@@ -2,43 +2,24 @@ import React, { useRef } from 'react';
 import { ClaimCard } from '@/entities/claim/ui/ClaimCard';
 import { LoadControls } from './LoadControls';
 import { CONTAINER_HEIGHT } from '@/shared/virtualization';
-import { FormattedClaim } from '@/shared/ui/types';
+import { useClaimsWorker } from '@/features/claims-management/hooks/useClaimsWorker';
+import { CardsViewProps } from './types';
 
-interface CardsViewProps {
-  formattedClaims: FormattedClaim[];
-  cardStartIndex: number;
-  cardEndIndex: number;
-  cardsPerRow: number;
-  onScroll: (event: React.UIEvent<HTMLDivElement>) => void;
-  onKeyDown: (event: React.KeyboardEvent) => void;
-  onCardClick: (claim: FormattedClaim) => void;
-  isLoading: boolean;
-  hasData: boolean;
-  viewMode: 'table' | 'cards';
-  loadedChunks: { start: number; end: number; data: FormattedClaim[] }[];
-  hasActiveFilters: boolean;
-  selectedCardIndex: number;
-  onLoadOlder?: () => void;
-  onLoadMore?: () => void;
-}
-
-export const CardsView: React.FC<CardsViewProps> = ({
+export const CardsView = ({
   formattedClaims,
   cardStartIndex,
   cardEndIndex,
   cardsPerRow,
   onScroll,
   onKeyDown,
-  onCardClick,
-  isLoading,
-  hasData,
+  onItemSelect,
   viewMode,
-  loadedChunks,
   hasActiveFilters,
   selectedCardIndex,
   onLoadOlder,
   onLoadMore,
-}) => {
+}: CardsViewProps) => {
+  const { isLoading, hasData, loadedChunks } = useClaimsWorker();
   const cardsContainerRef = useRef<HTMLDivElement>(null);
 
   // Local scroll position state for button logic
@@ -133,7 +114,7 @@ export const CardsView: React.FC<CardsViewProps> = ({
                 >
                   <ClaimCard
                     claim={claim}
-                    onCardClick={onCardClick}
+                    onCardClick={onItemSelect}
                     isSelected={selectedCardIndex === cardStartIndex + index}
                   />
                 </div>

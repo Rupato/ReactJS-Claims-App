@@ -1,13 +1,7 @@
 import React, { useEffect, useState, useCallback, useMemo } from 'react';
 import { ToastProps } from './types';
 
-const Toast: React.FC<ToastProps> = ({
-  id,
-  message,
-  type,
-  duration = 5000,
-  onClose,
-}) => {
+const Toast = ({ id, message, type, duration = 5000, onClose }: ToastProps) => {
   const [isVisible, setIsVisible] = useState(false);
   const [isExiting, setIsExiting] = useState(false);
 

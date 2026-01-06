@@ -1,20 +1,13 @@
 import React from 'react';
+import { LoadControlsProps } from './types';
 
-interface LoadControlsProps {
-  onLoadOlder?: () => void;
-  onLoadMore?: () => void;
-  loadedChunks: { start: number; end: number; data?: unknown }[];
-  scrollPosition: { top: number; height: number; scrollHeight: number };
-  hasData: boolean;
-}
-
-export const LoadControls: React.FC<LoadControlsProps> = ({
+export const LoadControls = ({
   onLoadOlder,
   onLoadMore,
   loadedChunks,
   scrollPosition,
   hasData,
-}) => {
+}: LoadControlsProps) => {
   return (
     <>
       {/* Navigation Controls - Above Content */}

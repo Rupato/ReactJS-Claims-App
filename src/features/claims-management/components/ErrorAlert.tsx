@@ -4,7 +4,7 @@ interface ErrorAlertProps {
   error: string | null;
 }
 
-export const ErrorAlert: React.FC<ErrorAlertProps> = ({ error }) => {
+export const ErrorAlert = ({ error }: ErrorAlertProps) => {
   if (!error) return null;
 
   return (

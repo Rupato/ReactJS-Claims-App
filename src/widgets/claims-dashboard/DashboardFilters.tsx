@@ -2,22 +2,15 @@ import React from 'react';
 import Dropdown from '@/shared/ui/Dropdown';
 import { SORT_OPTIONS } from '@/shared/ui/utils';
 import { SortOption } from '@/shared/ui/types';
+import { DashboardFiltersProps } from './types';
 
-interface DashboardFiltersProps {
-  availableStatuses: string[];
-  selectedStatuses: string[];
-  onStatusChange: (statuses: string[]) => void;
-  sortOption: SortOption;
-  onSortChange: (sort: SortOption) => void;
-}
-
-export const DashboardFilters: React.FC<DashboardFiltersProps> = ({
+export const DashboardFilters = ({
   availableStatuses,
   selectedStatuses,
   onStatusChange,
   sortOption,
   onSortChange,
-}) => {
+}: DashboardFiltersProps) => {
   const statusOptions = availableStatuses.map((status) => ({
     value: status,
     label: status,

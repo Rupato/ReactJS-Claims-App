@@ -4,6 +4,7 @@ import {
   WorkerState,
   FormattedClaim,
 } from '@/features/claims-management/types';
+import claimsApi from '@/shared/api/claimsApi';
 
 export function useClaimsWorker() {
   const [state, setState] = useState<WorkerState>({
@@ -20,24 +21,23 @@ export function useClaimsWorker() {
     try {
       setState((prev) => ({ ...prev, isLoading: true, error: null }));
 
-      const response = await fetch(
-        `http://localhost:8001/claims?_start=0&_limit=1000`
-      );
-      if (!response.ok) throw new Error('Failed to fetch initial claims');
-
-      const rawClaims = await response.json();
+      const response = await claimsApi.getClaims({ _start: 0, _limit: 1000 });
+      const rawClaims = response.data;
 
       // Format claims
-      const formattedClaims = rawClaims.map((claim: RawClaim) => ({
-        ...claim,
-        formattedClaimAmount: `$${parseFloat(claim.amount).toFixed(2)}`,
-        formattedProcessingFee: `$${parseFloat(claim.processingFee).toFixed(2)}`,
-        formattedTotalAmount: `$${(parseFloat(claim.amount) + parseFloat(claim.processingFee)).toFixed(2)}`,
-        formattedIncidentDate: new Date(
-          claim.incidentDate
-        ).toLocaleDateString(),
-        formattedCreatedDate: new Date(claim.createdAt).toLocaleDateString(),
-      }));
+      const formattedClaims: FormattedClaim[] = rawClaims.map(
+        (claim: RawClaim) => ({
+          ...claim,
+          insuredItem: claim.insuredName, // Map insuredName to insuredItem
+          formattedClaimAmount: `$${parseFloat(claim.amount).toFixed(2)}`,
+          formattedProcessingFee: `$${parseFloat(claim.processingFee).toFixed(2)}`,
+          formattedTotalAmount: `$${(parseFloat(claim.amount) + parseFloat(claim.processingFee)).toFixed(2)}`,
+          formattedIncidentDate: new Date(
+            claim.incidentDate
+          ).toLocaleDateString(),
+          formattedCreatedDate: new Date(claim.createdAt).toLocaleDateString(),
+        })
+      );
 
       // Update UI with initial chunk
       setState((prev) => ({
@@ -65,29 +65,28 @@ export function useClaimsWorker() {
   const loadChunkForRange = useCallback(
     async (startIndex: number, limit: number): Promise<FormattedClaim[]> => {
       try {
-        const response = await fetch(
-          `http://localhost:8001/claims?_start=${startIndex}&_limit=${limit}`
-        );
-        if (!response.ok) {
-          console.error(
-            ` API call failed: ${response.status} ${response.statusText}`
-          );
-          return [];
-        }
-
-        const rawClaims = await response.json();
+        const response = await claimsApi.getClaims({
+          _start: startIndex,
+          _limit: limit,
+        });
+        const rawClaims = response.data;
 
         // Format claims
-        const formattedClaims = rawClaims.map((claim: RawClaim) => ({
-          ...claim,
-          formattedClaimAmount: `$${parseFloat(claim.amount).toFixed(2)}`,
-          formattedProcessingFee: `$${parseFloat(claim.processingFee).toFixed(2)}`,
-          formattedTotalAmount: `$${(parseFloat(claim.amount) + parseFloat(claim.processingFee)).toFixed(2)}`,
-          formattedIncidentDate: new Date(
-            claim.incidentDate
-          ).toLocaleDateString(),
-          formattedCreatedDate: new Date(claim.createdAt).toLocaleDateString(),
-        }));
+        const formattedClaims: FormattedClaim[] = rawClaims.map(
+          (claim: RawClaim) => ({
+            ...claim,
+            insuredItem: claim.insuredName, // Map insuredName to insuredItem
+            formattedClaimAmount: `$${parseFloat(claim.amount).toFixed(2)}`,
+            formattedProcessingFee: `$${parseFloat(claim.processingFee).toFixed(2)}`,
+            formattedTotalAmount: `$${(parseFloat(claim.amount) + parseFloat(claim.processingFee)).toFixed(2)}`,
+            formattedIncidentDate: new Date(
+              claim.incidentDate
+            ).toLocaleDateString(),
+            formattedCreatedDate: new Date(
+              claim.createdAt
+            ).toLocaleDateString(),
+          })
+        );
 
         // Add new chunk to cache and update current display
         setState((prev) => {

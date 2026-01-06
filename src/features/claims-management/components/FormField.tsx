@@ -34,7 +34,7 @@ interface FormFieldProps {
   handleProcessingFeeBlur: () => void;
 }
 
-export const FormField: React.FC<FormFieldProps> = ({
+export const FormField = ({
   field,
   register,
   setValue,
@@ -47,7 +47,7 @@ export const FormField: React.FC<FormFieldProps> = ({
   handleAmountBlur,
   handleProcessingFeeFocus,
   handleProcessingFeeBlur,
-}) => {
+}: FormFieldProps) => {
   const error = errors[field.name];
   const hasError = !!error;
   const isAutoFilled = field.showAutoFilled;

@@ -5,10 +5,7 @@ interface SubmitButtonProps {
   isPending: boolean;
 }
 
-export const SubmitButton: React.FC<SubmitButtonProps> = ({
-  isValid,
-  isPending,
-}) => {
+export const SubmitButton = ({ isValid, isPending }: SubmitButtonProps) => {
   return (
     <div className="flex justify-end">
       <button

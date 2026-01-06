@@ -4,7 +4,7 @@ interface FormHeaderProps {
   onBackClick: () => void;
 }
 
-export const FormHeader: React.FC<FormHeaderProps> = ({ onBackClick }) => {
+export const FormHeader = ({ onBackClick }: FormHeaderProps) => {
   return (
     <div className="px-6 py-4 border-b border-gray-200">
       <div className="flex items-center justify-between">

@@ -1,12 +1,13 @@
 import React from 'react';
 import { getStatusColorClasses } from '@/shared/utils/status';
-import { ClaimDetailsModalProps } from '@/features/claims-management/types';
+import { useClaimsDashboardStore } from '@/shared/store/claimsDashboardStore';
 
-export const ClaimDetailsModal = ({
-  claim,
-  isOpen,
-  onClose,
-}: ClaimDetailsModalProps) => {
+export const ClaimDetailsModal = () => {
+  const {
+    selectedClaim: claim,
+    isModalOpen: isOpen,
+    closeModal,
+  } = useClaimsDashboardStore();
   // Define data structures outside JSX to prevent re-renders - hooks must be called before any early returns
   const claimSections = React.useMemo(() => {
     if (!claim) return [];
@@ -76,7 +77,7 @@ export const ClaimDetailsModal = ({
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Escape') {
-      onClose();
+      closeModal();
     }
   };
 
@@ -91,7 +92,7 @@ export const ClaimDetailsModal = ({
       {/* Backdrop */}
       <div
         className="fixed inset-0 bg-black/20 transition-opacity z-40"
-        onClick={onClose}
+        onClick={closeModal}
         aria-hidden="true"
       />
 
@@ -107,7 +108,7 @@ export const ClaimDetailsModal = ({
               Claim Details - {claim.number}
             </h2>
             <button
-              onClick={onClose}
+              onClick={closeModal}
               className="text-gray-400 hover:text-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 rounded-md"
               aria-label="Close modal"
             >
@@ -186,7 +187,7 @@ export const ClaimDetailsModal = ({
           {/* Footer */}
           <div className="flex justify-end space-x-3 p-6 border-t border-gray-200 bg-gray-50 rounded-b-lg">
             <button
-              onClick={onClose}
+              onClick={closeModal}
               className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
             >
               Close

@@ -1,19 +1,13 @@
 import React from 'react';
 import { isMobile } from '@/shared/utils';
+import { PerformanceInfoProps } from './types';
 
-interface PerformanceInfoProps {
-  viewMode: 'table' | 'cards';
-  renderedCount: number;
-  renderedRangeStart?: number;
-  renderedRangeEnd?: number;
-}
-
-export const PerformanceInfo: React.FC<PerformanceInfoProps> = ({
+export const PerformanceInfo = ({
   viewMode,
   renderedCount,
   renderedRangeStart,
   renderedRangeEnd,
-}) => {
+}: PerformanceInfoProps) => {
   const viewType = viewMode === 'table' ? 'table' : 'cards';
   const itemType = viewMode === 'table' ? 'rows' : 'cards';
 

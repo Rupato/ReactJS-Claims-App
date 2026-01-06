@@ -2,7 +2,7 @@ import React from 'react';
 import { useToast } from './ToastContext';
 import Toast from './Toast';
 
-const ToastContainer: React.FC = () => {
+const ToastContainer = () => {
   const { toasts, removeToast } = useToast();
 
   if (toasts.length === 0) {

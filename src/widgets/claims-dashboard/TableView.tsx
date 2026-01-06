@@ -1,59 +1,35 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import { TableHeader } from '@/widgets/claims-table/TableHeader';
 import { PerformanceInfo } from './PerformanceInfo';
 import { LoadControls } from './LoadControls';
 import { CONTAINER_HEIGHT } from '@/shared/virtualization';
-import { FormattedClaim, SortOption } from '@/shared/ui/types';
+import { FormattedClaim } from '@/shared/ui/types';
+import { useClaimsDashboardStore } from '@/shared/store/claimsDashboardStore';
+import { useClaimsWorker } from '@/features/claims-management/hooks/useClaimsWorker';
+import { TableViewProps } from './types';
 
-interface TableViewProps {
-  formattedClaims: FormattedClaim[];
-  startIndex: number;
-  endIndex: number;
-  rowHeight: number;
-  columnVisibility: Record<string, boolean>;
-  selectedIndex: number;
-  onScroll: (event: React.UIEvent<HTMLDivElement>) => void;
-  onKeyDown: (event: React.KeyboardEvent) => void;
-  onColumnSort: (sortOption: SortOption) => void;
-  onRowSelect: (claim: FormattedClaim) => void;
-  isLoading: boolean;
-  hasData: boolean;
-  viewMode: 'table' | 'cards';
-  loadedChunks: { start: number; end: number; data: FormattedClaim[] }[];
-  getStatusColorClasses: (status: string) => string;
-  currentSort?: SortOption;
-  onLoadOlder?: () => void;
-  onLoadMore?: () => void;
-  onScrollPositionChange?: (position: {
-    top: number;
-    height: number;
-    scrollHeight: number;
-  }) => void;
-}
-
-export const TableView: React.FC<TableViewProps> = ({
+export const TableView = ({
   formattedClaims,
   startIndex,
   endIndex,
   rowHeight,
-  columnVisibility,
-  selectedIndex,
   onScroll,
   onKeyDown,
   onColumnSort,
-  onRowSelect,
-  isLoading,
-  hasData,
-  viewMode,
-  loadedChunks,
+  onItemSelect,
   getStatusColorClasses,
-  currentSort,
   onLoadOlder,
   onLoadMore,
-  onScrollPositionChange,
-}) => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const rowRefs = useRef<(HTMLTableRowElement | null)[]>([]);
+  containerRef,
+  rowRefs,
+}: TableViewProps) => {
+  const { isLoading, hasData, loadedChunks } = useClaimsWorker();
+  const {
+    viewMode,
+    columnVisibility,
+    selectedIndex,
+    tableSort: currentSort,
+  } = useClaimsDashboardStore();
 
   // Local scroll position state for button logic
   const [tableScrollPosition, setTableScrollPosition] = React.useState({
@@ -66,16 +42,13 @@ export const TableView: React.FC<TableViewProps> = ({
   const rangeStart = chunkStart + startIndex + 1;
   const rangeEnd = chunkStart + Math.min(endIndex, formattedClaims.length);
 
-  // Track scroll position and notify parent
+  // Track scroll position for button logic
   React.useEffect(() => {
     const updateScrollPosition = () => {
       if (containerRef.current) {
         const { scrollTop, clientHeight, scrollHeight } = containerRef.current;
         const position = { top: scrollTop, height: clientHeight, scrollHeight };
         setTableScrollPosition(position);
-        if (onScrollPositionChange) {
-          onScrollPositionChange(position);
-        }
       }
     };
 
@@ -86,7 +59,7 @@ export const TableView: React.FC<TableViewProps> = ({
       return () =>
         container.removeEventListener('scroll', updateScrollPosition);
     }
-  }, [onScrollPositionChange]);
+  }, [containerRef]);
 
   // Define table columns configuration to avoid repetitive JSX
   const tableColumns = React.useMemo(
@@ -199,7 +172,7 @@ export const TableView: React.FC<TableViewProps> = ({
                     ? 'bg-blue-50 ring-2 ring-blue-500 ring-inset'
                     : ''
                 }`}
-                onClick={() => onRowSelect(claim)}
+                onClick={() => onItemSelect(claim)}
                 tabIndex={-1}
               >
                 {tableColumns.map((column) => {

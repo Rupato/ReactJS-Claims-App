@@ -1,23 +1,15 @@
 import React from 'react';
 import { SearchInput } from '@/shared/ui/SearchInput';
+import { useClaimsDashboardStore } from '@/shared/store/claimsDashboardStore';
+import { DashboardHeaderProps } from './types';
 
-interface DashboardHeaderProps {
-  searchTerm: string;
-  onSearchChange: (value: string) => void;
-  isSearching: boolean;
-  onCreateClick: () => void;
-  viewMode: 'table' | 'cards';
-  onViewModeChange: (mode: 'table' | 'cards') => void;
-}
-
-export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
+export const DashboardHeader = ({
   searchTerm,
   onSearchChange,
   isSearching,
   onCreateClick,
-  viewMode,
-  onViewModeChange,
-}) => {
+}: DashboardHeaderProps) => {
+  const { viewMode, setViewMode } = useClaimsDashboardStore();
   // Define view mode buttons configuration to avoid repetitive JSX
   const viewModeButtons = React.useMemo(
     () => [
@@ -50,7 +42,7 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
             {viewModeButtons.map(({ mode, label }) => (
               <button
                 key={mode}
-                onClick={() => onViewModeChange(mode)}
+                onClick={() => setViewMode(mode)}
                 className={`px-6 py-3 rounded-md text-sm font-medium transition-colors min-w-[150px] ${
                   viewMode === mode
                     ? 'bg-white text-gray-900 shadow-sm'
